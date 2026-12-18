@@ -59,6 +59,7 @@ jobs:
           GH_PACKAGES_PAT: ${{ secrets.GH_PACKAGES_PAT }}
         run: ./mvnw $MAVEN_CLI_OPTS verify
       - name: Code Coverage
+        if: github.event_name != 'push' && github.event_name != 'pull_request' && github.actor != 'dependabot[bot]'
         env:
           GH_PACKAGES_PAT: ${{ secrets.GH_PACKAGES_PAT }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN_N3 }}
